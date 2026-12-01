@@ -96,6 +96,25 @@ class CheckYourAnswersHelperSpec extends SpecBase with ScalaCheckPropertyChecks 
       }
   }
 
+  "sameEmployerContributionAllYears" must {
+
+    "display the correct label and answer for yes" in {
+      val ua = emptyUserAnswers.set(SameEmployerContributionAllYearsPage, true).success.value
+      helper(
+        ua
+      ).sameEmployerContributionAllYears.get.label mustBe "sameEmployerContributionAllYears.checkYourAnswersLabel"
+      helper(ua).sameEmployerContributionAllYears.get.answer mustBe "site.yes"
+    }
+
+    "display the correct label and answer for no" in {
+      val ua = emptyUserAnswers.set(SameEmployerContributionAllYearsPage, false).success.value
+      helper(
+        ua
+      ).sameEmployerContributionAllYears.get.label mustBe "sameEmployerContributionAllYears.checkYourAnswersLabel"
+      helper(ua).sameEmployerContributionAllYears.get.answer mustBe "site.no"
+    }
+  }
+
   "alreadyClaimingFRESameAmount" must {
     "display the correct label and answer for no change" in {
       val ua =
